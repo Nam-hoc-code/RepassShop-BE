@@ -71,7 +71,7 @@ public class IdentityService {
     }
 
     public IdentityDtos.TokenResponse refresh(IdentityDtos.RefreshRequest request) {
-        RefreshTokenEntity old = refreshTokens.findByTokenHash(hash(request.refreshToken())).orElseThrow(
+        RefreshTokenEntity old = refreshTokens.findByTokenHashForUpdate(hash(request.refreshToken())).orElseThrow(
                 () -> new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN", "Refresh token is invalid"));
         if (old.isRevoked() || old.getExpiresAt().isBefore(Instant.now()))
             throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN", "Refresh token is invalid");

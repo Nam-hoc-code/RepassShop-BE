@@ -1,6 +1,8 @@
 package com.example.repassshop.identity.security;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Optional;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -37,7 +39,7 @@ public class SecurityConfig {
     @Bean
     JwtAuthenticationConverter jwtAuthenticationConverter() {
         var converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(jwt -> jwt.getClaimAsStringList("roles").stream()
+        converter.setJwtGrantedAuthoritiesConverter(jwt -> Optional.ofNullable(jwt.getClaimAsStringList("roles")).orElse(Collections.emptyList()).stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                 .toList());
         return converter;
